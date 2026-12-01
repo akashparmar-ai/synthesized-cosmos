@@ -17,7 +17,7 @@ The app has a single user: the owner of the Synthesized Cosmos accounts. It is n
 ## Information the app accesses, collects and stores
 **YouTube API Services (Google OAuth scope `youtube.upload` only):**
 - **Sent to YouTube:** the owner's own video file and the title, description, tags, category, privacy status and thumbnail the owner enters.
-- **Read from YouTube:** the ID of each uploaded video, and the owner's channel name (to confirm which channel is connected).
+- **Read from YouTube:** only the response to each upload (the new video's ID and the name of the owner's channel it was uploaded to). The app makes no other YouTube read requests.
 - **Stored:** the OAuth refresh token, and a list of uploaded video IDs with their upload date.
 - The app does not access, collect or store any other YouTube or Google account data, and never accesses data of any other user.
 
