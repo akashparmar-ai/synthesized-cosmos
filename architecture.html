@@ -57,7 +57,6 @@
       <ul>
         <li><b>videos.insert</b> (resumable upload)</li>
         <li><b>thumbnails.set</b> (custom thumbnail)</li>
-        <li><b>channels.list</b> mine=true (show connected channel)</li>
       </ul>
     </div>
     <div class="box meta">
@@ -68,7 +67,7 @@
 </div>
 
 <div class="legend">
-  <b>Data handling:</b> The app only sends the owner's own video and metadata to YouTube. It does not read, store or share any YouTube or Google user data other than the returned video ID and the owner's channel name.
+  <b>Data handling:</b> The app only sends the owner's own video and metadata to YouTube. It does not read, store or share any YouTube or Google user data other than the upload response (the new video ID and the owner's channel name). It makes no other YouTube API calls.
   The OAuth token is deleted when the owner clicks Disconnect or revokes access in their Google Account.<br>
   Homepage: https://akashparmar-ai.github.io/synthesized-cosmos/ &nbsp;·&nbsp; Privacy Policy: /privacy.html &nbsp;·&nbsp; Terms: /terms.html
 </div>
