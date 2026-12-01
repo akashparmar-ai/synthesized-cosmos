@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Architecture - Synthesized Cosmos Publisher</title>
+<style>
+  body{font-family:-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;background:#f6f7f9;color:#1d1f23;margin:0;padding:36px 48px}
+  h1{font-size:28px;margin:0 0 4px}
+  p.sub{color:#555;margin:0 0 28px;font-size:15px}
+  .row{display:flex;align-items:stretch;gap:0}
+  .col{display:flex;flex-direction:column;gap:18px}
+  .box{background:#fff;border:2px solid #c9ced6;border-radius:12px;padding:14px 18px;font-size:14px;line-height:1.45;min-width:220px}
+  .box h3{margin:0 0 6px;font-size:16px}
+  .box ul{margin:4px 0 0;padding-left:18px}
+  .private{border-color:#3b82f6;background:#eef5ff}
+  .google{border-color:#16a34a;background:#effaf2}
+  .meta{border-color:#9ca3af;background:#f3f4f6}
+  .arrow{display:flex;flex-direction:column;justify-content:center;align-items:center;width:150px;font-size:12px;color:#444;text-align:center}
+  .arrow .a{font-size:30px;line-height:1;color:#555}
+  .zone{border:2px dashed #3b82f6;border-radius:16px;padding:16px;display:flex;align-items:center;gap:0}
+  .zone-label{font-size:12px;font-weight:600;color:#1d4ed8;margin-bottom:8px}
+  .legend{margin-top:26px;font-size:13px;color:#444;line-height:1.6}
+</style>
+</head>
+<body>
+<h1>Synthesized Cosmos Publisher: Architecture</h1>
+<p class="sub">Private, single-user tool that uploads the Synthesized Cosmos channel's own videos. No other users, no public access.</p>
+
+<div class="row">
+  <div>
+    <div class="zone-label">Owner's private network (Tailscale, not reachable from the internet)</div>
+    <div class="zone">
+      <div class="box private">
+        <h3>Owner's browser</h3>
+        Channel owner only<br>(signed in to Tailscale)
+      </div>
+      <div class="arrow"><div class="a">&#8594;</div>HTTPS over<br>private network</div>
+      <div class="box private">
+        <h3>Publisher web app</h3>
+        Runs on the owner's own computer
+        <ul>
+          <li>Video files the owner created</li>
+          <li>Title, description, tags, privacy</li>
+          <li>OAuth refresh token stored<br>server-side only, never in browser</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="arrow"><div class="a">&#8594;</div>HTTPS<br>OAuth 2.0 access token</div>
+  <div class="col">
+    <div class="box google">
+      <h3>Google OAuth 2.0</h3>
+      One-time consent by the owner<br>Scope: <b>youtube.upload</b> only<br>Revocable at myaccount.google.com/permissions
+    </div>
+    <div class="box google">
+      <h3>YouTube Data API v3</h3>
+      <ul>
+        <li><b>videos.insert</b> (resumable upload)</li>
+        <li><b>thumbnails.set</b> (custom thumbnail)</li>
+        <li><b>channels.list</b> mine=true (show connected channel)</li>
+      </ul>
+    </div>
+    <div class="box meta">
+      <h3>Meta Graph API (separate)</h3>
+      Same video posted to the owner's own Instagram and Facebook Page. No YouTube data is sent to Meta.
+    </div>
+  </div>
+</div>
+
+<div class="legend">
+  <b>Data handling:</b> The app only sends the owner's own video and metadata to YouTube. It does not read, store or share any YouTube or Google user data other than the returned video ID and the owner's channel name.
+  The OAuth token is deleted when the owner clicks Disconnect or revokes access in their Google Account.<br>
+  Homepage: https://akashparmar-ai.github.io/synthesized-cosmos/ &nbsp;·&nbsp; Privacy Policy: /privacy.html &nbsp;·&nbsp; Terms: /terms.html
+</div>
+</body>
+</html>
