@@ -29,7 +29,7 @@
   <div class="arrow">&#8594;</div>
   <div class="step"><h3><b class="n">3</b>Token saved</h3>Refresh token stored on the owner's computer, server-side only.</div>
   <div class="arrow">&#8594;</div>
-  <div class="step"><h3><b class="n">4</b>Confirmed</h3>App shows the connected channel name (channels.list, mine=true).</div>
+  <div class="step"><h3><b class="n">4</b>Confirmed</h3>App shows YouTube as connected. No YouTube data is requested at this step.</div>
 </div>
 
 <h2>B. Each upload</h2>
@@ -42,7 +42,7 @@
   <div class="arrow">&#8594;</div>
   <div class="step g"><h3><b class="n">4</b>Upload</h3>videos.insert (resumable), then optional thumbnails.set.</div>
   <div class="arrow">&#8594;</div>
-  <div class="step"><h3><b class="n">5</b>Done</h3>App shows the youtu.be link and a YouTube Studio link to the video.</div>
+  <div class="step"><h3><b class="n">5</b>Done</h3>App shows the youtu.be link, a YouTube Studio link, and the channel name from the upload response.</div>
 </div>
 
 <h2>C. Disconnect / revoke</h2>
@@ -54,6 +54,6 @@
   <div class="step"><h3><b class="n">3</b>Delete</h3>Stored token is deleted immediately. Access can also be removed at myaccount.google.com/permissions.</div>
 </div>
 
-<div class="note">No other people can sign in. The app does not read, analyze, store or display any YouTube data beyond the uploaded video's ID and the owner's channel name, and does not combine YouTube data with any other source.</div>
+<div class="note">No other people can sign in. The app does not read, analyze, store or display any YouTube data beyond the upload response (the video's ID and the owner's channel name). It calls only videos.insert and thumbnails.set, and does not combine YouTube data with any other source.</div>
 </body>
 </html>
