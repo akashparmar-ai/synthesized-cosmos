@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>User Flow - Synthesized Cosmos Publisher</title>
+<style>
+  body{font-family:-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;background:#f6f7f9;color:#1d1f23;margin:0;padding:36px 48px}
+  h1{font-size:28px;margin:0 0 4px}
+  p.sub{color:#555;margin:0 0 24px;font-size:15px}
+  h2{font-size:17px;margin:22px 0 10px;color:#333}
+  .flow{display:flex;align-items:stretch;flex-wrap:nowrap}
+  .step{background:#fff;border:2px solid #c9ced6;border-radius:12px;padding:12px 14px;font-size:13.5px;line-height:1.45;width:170px}
+  .step b.n{display:inline-block;background:#1d4ed8;color:#fff;border-radius:50%;width:22px;height:22px;text-align:center;line-height:22px;font-size:12px;margin-right:6px}
+  .step h3{margin:0 0 6px;font-size:15px}
+  .g{border-color:#16a34a;background:#effaf2}
+  .arrow{display:flex;align-items:center;font-size:26px;color:#555;padding:0 6px}
+  .note{margin-top:22px;font-size:13px;color:#444;line-height:1.6;max-width:1150px}
+</style>
+</head>
+<body>
+<h1>Synthesized Cosmos Publisher: User Flow</h1>
+<p class="sub">The only user is the owner of the Synthesized Cosmos YouTube channel. Every upload is started manually by the owner.</p>
+
+<h2>A. One-time connection</h2>
+<div class="flow">
+  <div class="step"><h3><b class="n">1</b>Open Settings</h3>Owner opens the private Publisher app and clicks <b>Connect YouTube</b>.</div>
+  <div class="arrow">&#8594;</div>
+  <div class="step g"><h3><b class="n">2</b>Google consent</h3>Google's own consent screen asks for <b>youtube.upload</b> only. Owner approves.</div>
+  <div class="arrow">&#8594;</div>
+  <div class="step"><h3><b class="n">3</b>Token saved</h3>Refresh token stored on the owner's computer, server-side only.</div>
+  <div class="arrow">&#8594;</div>
+  <div class="step"><h3><b class="n">4</b>Confirmed</h3>App shows the connected channel name (channels.list, mine=true).</div>
+</div>
+
+<h2>B. Each upload</h2>
+<div class="flow">
+  <div class="step"><h3><b class="n">1</b>Pick video</h3>Owner selects a video they created for Synthesized Cosmos.</div>
+  <div class="arrow">&#8594;</div>
+  <div class="step"><h3><b class="n">2</b>Write details</h3>Owner writes title, description, tags, category and privacy status.</div>
+  <div class="arrow">&#8594;</div>
+  <div class="step"><h3><b class="n">3</b>Review &amp; post</h3>Owner reviews and clicks <b>Post to YouTube</b>. Nothing is posted automatically.</div>
+  <div class="arrow">&#8594;</div>
+  <div class="step g"><h3><b class="n">4</b>Upload</h3>videos.insert (resumable), then optional thumbnails.set.</div>
+  <div class="arrow">&#8594;</div>
+  <div class="step"><h3><b class="n">5</b>Done</h3>App shows the youtu.be link and a YouTube Studio link to the video.</div>
+</div>
+
+<h2>C. Disconnect / revoke</h2>
+<div class="flow">
+  <div class="step"><h3><b class="n">1</b>Disconnect</h3>Owner clicks <b>Disconnect YouTube</b> in Settings.</div>
+  <div class="arrow">&#8594;</div>
+  <div class="step g"><h3><b class="n">2</b>Revoke</h3>App calls Google's token revoke endpoint.</div>
+  <div class="arrow">&#8594;</div>
+  <div class="step"><h3><b class="n">3</b>Delete</h3>Stored token is deleted immediately. Access can also be removed at myaccount.google.com/permissions.</div>
+</div>
+
+<div class="note">No other people can sign in. The app does not read, analyze, store or display any YouTube data beyond the uploaded video's ID and the owner's channel name, and does not combine YouTube data with any other source.</div>
+</body>
+</html>
